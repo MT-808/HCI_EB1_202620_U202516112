@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PETROPERÚ Conecta | Plataforma UX/UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- BARRA DE NAVEGACIÓN CORPORATIVA (30% Azul Marino) -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">PETROPERÚ</span>
+      <div>
+        <h1>PETROPERÚ Conecta</h1>
+        <small>Abastecimiento inteligente, seguro y transparente</small>
+      </div>
+    </div>
+
+    <nav class="segment-nav" aria-label="Navegación por segmentos">
+      <button class="nav-btn active" data-target="seg1">1. Transportista en Ruta</button>
+      <button class="nav-btn" data-target="seg2">2. Empresa / Logística B2B</button>
+      <button class="nav-btn" data-target="seg3">3. Conductor Particular</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section id="seg1" class="segment-view active">
+      <div class="view-header">
+        <div>
+          <span class="hci-tag">IHC: Ley de Fitts • Modo Offline-First • VUI</span>
+          <h2>Ruta Activa: Lima → Ica (Modo Ligero Móvil)</h2>
+        </div>
+        <span class="status-pill online" id="offlineStatus">● Conectado (Caché de ruta listo)</span>
+      </div>
+
+      <!-- Módulo IA: Copiloto de Voz -->
+      <div class="ai-card">
+        <div class="ai-header">
+          <span class="ai-badge">IA • Interfaz por Voz (VUI)</span>
+          <button class="btn-outline-sm" id="toggleOfflineBtn">Simular Zona Rural sin Señal</button>
+        </div>
+        <h3>Copiloto de Ruta PETROPERÚ</h3>
+        <p id="vuiOutput">Presiona el micrófono para consultar precios y stock sin escribir.</p>
+        <div class="ai-actions">
+          <button class="btn-accent" id="voiceBtn">🎤 Hablar Ruta / Parada</button>
+          <button class="btn-secondary" id="confirmStopBtn">✓ Confirmar Parada Sugerida</button>
+          <button class="btn-ghost" id="manualEditBtn">Editar Ruta Manual</button>
+        </div>
+        <div class="feedback-msg" id="seg1Feedback"></div>
+      </div>
+
+      <!-- Filtro de Ruta -->
+      <div class="card filter-bar">
+        <div class="field-group">
+          <label for="routeSelect">Tramo de carretera:</label>
+          <select id="routeSelect">
+            <option value="sur">Panamericana Sur (Lima - Ica)</option>
+            <option value="centro">Carretera Central (Lima - La Oroya)</option>
+          </select>
+        </div>
+        <label class="checkbox-inline">
+          <input type="checkbox" id="onlyStockCheck" checked />
+          Mostrar solo estaciones con stock verificado
+        </label>
+      </div>
+
+      <!-- Lista de Estaciones -->
+      <div class="grid-2" id="stationsList">
+        <article class="card station-card" data-stock="alto">
+          <div class="card-top">
+            <h3>E.S. Lurín Km 32</h3>
+            <span class="badge-ok">Stock Alto</span>
+          </div>
+          <p class="price">Diésel B5 S-50: <strong>S/ 15.40 / gal</strong></p>
+          <p class="meta">A 12 min en tu ruta • Oficial PETROPERÚ (Hace 4 min)</p>
+          <button class="btn-secondary full-btn" onclick="reservarEstacion('E.S. Lurín Km 32')">Reservar Cupo Rápido (1 clic)</button>
+        </article>
+
+        <article class="card station-card" data-stock="medio">
+          <div class="card-top">
+            <h3>E.S. Chincha Centro Km 198</h3>
+            <span class="badge-warn">Stock Medio</span>
+          </div>
+          <p class="price">Diésel B5 S-50: <strong>S/ 15.55 / gal</strong></p>
+          <p class="meta">Parada recomendada • Oficial PETROPERÚ (Hace 7 min)</p>
+          <button class="btn-secondary full-btn" onclick="reservarEstacion('E.S. Chincha Centro')">Reservar Cupo Rápido (1 clic)</button>
+        </article>
+      </div>
+    </section>
+
+
+    <section id="seg2" class="segment-view">
+      <div class="view-header">
+        <div>
+          <span class="hci-tag">IHC: Prevención de Errores • Visibilidad de Estado • XAI</span>
+          <h2>Portal Corporativo B2B y Trazabilidad Logística</h2>
+        </div>
+        <span class="status-pill secure">🔒 Conexión Cifrada • Datos Protegidos</span>
+      </div>
+
+      <!-- Alerta temprana de cambios en tiempos de entrega -->
+      <div class="alert-banner" id="deliveryAlert">
+        <span><strong>⚠️ Alerta Logística:</strong> Pedido <b>#PP-4092</b> presenta demora estimada de +2h por restricción vial.</span>
+        <button class="btn-accent-sm" id="rescheduleBtn">Reprogramar Recepción</button>
+      </div>
+
+      <!-- Módulo IA Predictiva con Control Humano -->
+      <div class="ai-card">
+        <div class="ai-header">
+          <span class="ai-badge">IA Predictiva (Human-in-the-Loop)</span>
+          <small>Control total: la IA sugiere, tú apruebas o modificas</small>
+        </div>
+        <h3>Asistente de Reposición de Inventario</h3>
+        <p>Según tu consumo semanal, tu tanque bajará del <b>20% en 3 días</b>. Borrador sugerido: <b>4,500 galones de Diésel B5</b>.</p>
+        <div class="ai-actions">
+          <button class="btn-secondary" id="loadDraftBtn">Cargar Borrador en Formulario</button>
+          <button class="btn-ghost" onclick="this.closest('.ai-card').style.display='none'">Descartar Sugerencia</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Columna Izquierda: Cotizador y Checklist Previo -->
+        <div class="card">
+          <h3>Nueva Solicitud de Abastecimiento</h3>
+          <p class="meta">Verifica los requisitos antes de iniciar para evitar interrupciones:</p>
+          <div class="checklist-box">
+            <label><input type="checkbox" class="doc-check" checked /> RUC Activo y Ficha Registro Hidrocarburos</label>
+            <label><input type="checkbox" class="doc-check" checked /> Constancia OSINERGMIN vigente</label>
+            <label><input type="checkbox" class="doc-check" id="guiaCheck" /> Guía de Remisión / Punto de descarga validado</label>
+          </div>
+
+          <div class="field-group">
+            <label for="volInput">Volumen requerido (galones):</label>
+            <input type="number" id="volInput" value="2000" min="500" step="500" />
+          </div>
+          <p class="price">Costo total estimado (inc. flete e IGV): <strong id="totalCost">S/ 30,800.00</strong></p>
+
+          <button class="btn-accent full-btn" id="submitOrderBtn">Confirmar Solicitud Comercial</button>
+          <div class="feedback-msg" id="seg2Feedback"></div>
+        </div>
+
+        <!-- Columna Derecha: Estado de Pedidos -->
+        <div class="card">
+          <h3>Estado de Pedidos y Urgencias</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Volumen</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTable">
+              <tr>
+                <td>#PP-4092</td>
+                <td>5,000 gal</td>
+                <td><span class="badge-warn" id="status4092">Reprogramado (+2h)</span></td>
+              </tr>
+              <tr>
+                <td>#PP-4088</td>
+                <td>3,000 gal</td>
+                <td><span class="badge-ok">Entregado</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="seg3" class="segment-view">
+      <div class="view-header">
+        <div>
+          <span class="hci-tag">IHC: Lenguaje Ciudadano • Diseño Inclusivo • IA Guiada</span>
+          <h2>Guía Fácil de Combustibles y Consumo Responsable</h2>
+        </div>
+        <div class="accessibility-tools">
+          <button class="btn-outline-sm" id="fontIncreaseBtn">A+ Aumentar Texto</button>
+          <button class="btn-outline-sm" id="privacyBtn">🔒 Privacidad</button>
+        </div>
+      </div>
+
+      <!-- Módulo IA Asesor de Vehículo -->
+      <div class="ai-card">
+        <div class="ai-header">
+          <span class="ai-badge">IA • Asesor Guiado y Escáner</span>
+          <small>Sin tecnicismos • Tú mantienes el control</small>
+        </div>
+        <h3>¿Qué combustible necesita mi vehículo?</h3>
+        <div class="search-row">
+          <input type="text" id="carInput" placeholder="Ej. Toyota Yaris 2022 o escanea tapa de tanque..." />
+          <button class="btn-accent" id="askCarAiBtn">Consultar IA</button>
+          <button class="btn-secondary" id="scanCapBtn">📷 Simular Escaneo Tapa</button>
+        </div>
+        <div class="ai-result" id="carAiResult">
+          Ingresa tu vehículo o usa el escáner para recibir una recomendación clara según el fabricante.
+        </div>
+      </div>
+
+      <!-- Comparativa Visual Simple -->
+      <div class="grid-2">
+        <div class="card fuel-card" id="cardRegular">
+          <div class="card-top">
+            <h3>Gasohol Regular</h3>
+            <span class="badge-neutral">Uso Diario</span>
+          </div>
+          <ul>
+            <li><b>Ideal para:</b> Autos estándar y motores de compresión media.</li>
+            <li><b>Beneficio:</b> Rendimiento equilibrado para ciudad.</li>
+            <li><b>Cuidado ambiental:</b> Cumple norma nacional de bajo azufre.</li>
+          </ul>
+        </div>
+
+        <div class="card fuel-card" id="cardPremium">
+          <div class="card-top">
+            <h3>Gasohol Premium</h3>
+            <span class="badge-ok">Mayor Protección</span>
+          </div>
+          <ul>
+            <li><b>Ideal para:</b> Autos modernos (2018+) o con turbo/inyección directa.</li>
+            <li><b>Beneficio:</b> Mantiene limpio el motor y optimiza el consumo.</li>
+            <li><b>Cuidado ambiental:</b> Combustión más eficiente y menores emisiones.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Seguridad y Privacidad -->
+      <div class="card safety-box">
+        <h3>Medidas de Seguridad y Consumo Responsable</h3>
+        <p>1. Apaga el motor y evita usar el celular cerca del surtidor. • 2. Verifica la presión de tus llantas para ahorrar hasta 10% de combustible. • 3. Tus consultas son anónimas y no se comparten con terceros.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    PETROPERÚ Conecta • Propuesta UX/UI (Paleta 60% Blanco Humo / 30% Azul Marino / 10% Rojo Institucional)
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
